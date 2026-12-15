@@ -35,6 +35,7 @@ const PERFIL: IPerfil = {
   direccion: loc('Alicante', 'Alicante'),
   descripcion: loc('Técnico en informática', 'IT technician'),
   foto: 'www.mifoto.com/foto.jpg',
+  webURL: 'https://antonio.dev',
   linkedinURL: 'https://www.linkedin.com/in/antonio',
   githubURL: 'https://github.com/antonio',
 };
@@ -88,6 +89,7 @@ describe('<Perfil />', () => {
     expect(screen.queryByLabelText('Fecha de Nacimiento:')).toBeNull();
     expect(screen.getByLabelText('Descripción (ES)')).toBeInTheDocument();
     expect(screen.getByLabelText('Foto:')).toBeInTheDocument();
+    expect(screen.getByLabelText('Web personal:')).toBeInTheDocument();
     expect(screen.getByLabelText('LinkedIn:')).toBeInTheDocument();
     expect(screen.getByLabelText('GitHub:')).toBeInTheDocument();
     expect(
@@ -105,6 +107,7 @@ describe('<Perfil />', () => {
     expect(screen.getByLabelText('Apellidos:')).toHaveValue('');
     expect(screen.getByLabelText('Email:')).toHaveValue('');
     expect(screen.getByLabelText('Foto:')).toHaveValue('');
+    expect(screen.getByLabelText('Web personal:')).toHaveValue('');
     expect(screen.getByLabelText('LinkedIn:')).toHaveValue('');
     expect(screen.getByLabelText('GitHub:')).toHaveValue('');
   });
@@ -134,6 +137,7 @@ describe('<Perfil />', () => {
       direccion: loc('Alicante'),
       descripcion: loc('Técnico en informática'),
       foto: '',
+      webURL: '',
       linkedinURL: '',
       githubURL: '',
       disponibilidad: VACIO,
@@ -182,6 +186,9 @@ describe('<Perfil />', () => {
     expect(screen.getByLabelText('Foto:')).toHaveValue(
       'www.mifoto.com/foto.jpg',
     );
+    expect(screen.getByLabelText('Web personal:')).toHaveValue(
+      'https://antonio.dev',
+    );
     expect(screen.getByLabelText('LinkedIn:')).toHaveValue(
       'https://www.linkedin.com/in/antonio',
     );
@@ -220,6 +227,7 @@ describe('<Perfil />', () => {
       direccion: loc('Valencia', 'Alicante'),
       descripcion: loc('Técnico en informática', 'IT technician'),
       foto: 'www.mifoto.com/foto.jpg',
+      webURL: 'https://antonio.dev',
       linkedinURL: 'https://www.linkedin.com/in/antonio',
       githubURL: 'https://github.com/antonio',
       disponibilidad: VACIO,
@@ -248,10 +256,13 @@ describe('<Perfil />', () => {
     );
   });
 
-  test('editar recorta los espacios de LinkedIn y GitHub', async () => {
+  test('editar recorta los espacios de web, LinkedIn y GitHub', async () => {
     const user = setupUser();
     await renderPagina(PERFIL);
 
+    const web = screen.getByLabelText('Web personal:');
+    await user.clear(web);
+    await user.type(web, '  https://otro.dev  ');
     const linkedin = screen.getByLabelText('LinkedIn:');
     await user.clear(linkedin);
     await user.type(linkedin, '  https://www.linkedin.com/in/otro  ');
@@ -265,16 +276,18 @@ describe('<Perfil />', () => {
     expect(apiMock.put).toHaveBeenCalledWith(
       '/perfil',
       expect.objectContaining({
+        webURL: 'https://otro.dev',
         linkedinURL: 'https://www.linkedin.com/in/otro',
         githubURL: 'https://github.com/otro',
       }),
     );
   });
 
-  test('se puede guardar con LinkedIn y GitHub vacios', async () => {
+  test('se puede guardar con web, LinkedIn y GitHub vacios', async () => {
     const user = setupUser();
     await renderPagina(PERFIL);
 
+    await user.clear(screen.getByLabelText('Web personal:'));
     await user.clear(screen.getByLabelText('LinkedIn:'));
     await user.clear(screen.getByLabelText('GitHub:'));
 
@@ -283,7 +296,11 @@ describe('<Perfil />', () => {
 
     expect(apiMock.put).toHaveBeenCalledWith(
       '/perfil',
-      expect.objectContaining({ linkedinURL: '', githubURL: '' }),
+      expect.objectContaining({
+        webURL: '',
+        linkedinURL: '',
+        githubURL: '',
+      }),
     );
   });
 

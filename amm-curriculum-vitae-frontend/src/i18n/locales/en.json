@@ -19,7 +19,8 @@
     "hitos": "Key achievements:"
   },
   "contacto": {
-    "idiomas": "Languages"
+    "idiomas": "Languages",
+    "web": "Personal website"
   },
   "resumen": {
     "verMas": "Show more",
@@ -48,6 +49,7 @@
     "direccion": "Address",
     "telefono": "Phone",
     "email": "Email",
+    "web": "Website",
     "disponibilidad": "Availability",
     "idiomas": "Languages",
     "competencias": "Skills",

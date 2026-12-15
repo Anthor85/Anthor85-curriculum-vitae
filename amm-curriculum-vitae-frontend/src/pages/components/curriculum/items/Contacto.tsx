@@ -43,6 +43,16 @@ export const Contacto = ({ perfil, styles }: ContactoProps) => {
           href: enlaceEmail(perfil.email),
           externa: false,
         },
+        ...(perfil.webURL
+          ? [
+              {
+                icono: 'web' as const,
+                texto: t('contacto.web'),
+                href: perfil.webURL,
+                externa: true,
+              },
+            ]
+          : []),
         ...(perfil.linkedinURL
           ? [
               {

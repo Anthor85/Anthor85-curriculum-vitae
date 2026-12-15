@@ -17,6 +17,7 @@ const perfilValido = {
 };
 
 const enlaces = {
+  webURL: 'https://antonio.dev',
   linkedinURL: 'https://www.linkedin.com/in/antonio',
   githubURL: 'https://github.com/Anthor85',
 };
@@ -57,7 +58,7 @@ describe('/api/perfil', () => {
       expect(body).not.toHaveProperty('__v');
     });
 
-    it('con un perfil sembrado con linkedinURL y githubURL los devuelve', async () => {
+    it('con un perfil sembrado con webURL, linkedinURL y githubURL los devuelve', async () => {
       await crearPerfilEnBd(enlaces);
 
       const { body } = await request(app).get('/api/perfil').expect(200);
@@ -70,6 +71,7 @@ describe('/api/perfil', () => {
 
       const { body } = await request(app).get('/api/perfil').expect(200);
 
+      expect(body).not.toHaveProperty('webURL');
       expect(body).not.toHaveProperty('linkedinURL');
       expect(body).not.toHaveProperty('githubURL');
     });
@@ -168,7 +170,7 @@ describe('/api/perfil', () => {
       expect(enBd.foto).toBeUndefined();
     });
 
-    it('con linkedinURL y githubURL validos devuelve 201 y los incluye', async () => {
+    it('con webURL, linkedinURL y githubURL validos devuelve 201 y los incluye', async () => {
       const { body } = await request(app)
         .post('/api/perfil')
         .set('x-token', token)
@@ -177,22 +179,35 @@ describe('/api/perfil', () => {
 
       expect(body).toMatchObject(enlaces);
       const enBd = await Perfil.findById(body.id);
+      expect(enBd.webURL).toBe(enlaces.webURL);
       expect(enBd.linkedinURL).toBe(enlaces.linkedinURL);
       expect(enBd.githubURL).toBe(enlaces.githubURL);
     });
 
-    it('con linkedinURL y githubURL vacios guarda el perfil sin los campos', async () => {
+    it('con webURL, linkedinURL y githubURL vacios guarda el perfil sin los campos', async () => {
       const { body } = await request(app)
         .post('/api/perfil')
         .set('x-token', token)
-        .send({ ...perfilValido, linkedinURL: '', githubURL: '' })
+        .send({ ...perfilValido, webURL: '', linkedinURL: '', githubURL: '' })
         .expect(201);
 
+      expect(body).not.toHaveProperty('webURL');
       expect(body).not.toHaveProperty('linkedinURL');
       expect(body).not.toHaveProperty('githubURL');
       const enBd = await Perfil.findById(body.id);
+      expect(enBd.webURL).toBeUndefined();
       expect(enBd.linkedinURL).toBeUndefined();
       expect(enBd.githubURL).toBeUndefined();
+    });
+
+    it('con webURL sin protocolo http(s) devuelve 500 y no crea nada', async () => {
+      await request(app)
+        .post('/api/perfil')
+        .set('x-token', token)
+        .send({ ...perfilValido, webURL: 'antonio.dev' })
+        .expect(500);
+
+      await expect(Perfil.countDocuments()).resolves.toBe(0);
     });
 
     it('con linkedinURL sin protocolo http(s) devuelve 500 y no crea nada', async () => {
@@ -283,7 +298,7 @@ describe('/api/perfil', () => {
       expect(enBd.idiomas[0].idioma.en).toBe('English');
     });
 
-    it('sobre un perfil sin linkedinURL ni githubURL los anade', async () => {
+    it('sobre un perfil sin webURL, linkedinURL ni githubURL los anade', async () => {
       const perfil = await crearPerfilEnBd();
 
       const { body } = await request(app)
@@ -298,7 +313,7 @@ describe('/api/perfil', () => {
       expect(enBd.githubURL).toBe(enlaces.githubURL);
     });
 
-    it('con linkedinURL y githubURL recorta los espacios', async () => {
+    it('con webURL, linkedinURL y githubURL recorta los espacios', async () => {
       await crearPerfilEnBd();
 
       const { body } = await request(app)
@@ -306,6 +321,7 @@ describe('/api/perfil', () => {
         .set('x-token', token)
         .send({
           ...perfilValido,
+          webURL: `  ${enlaces.webURL}  `,
           linkedinURL: `  ${enlaces.linkedinURL}  `,
           githubURL: `  ${enlaces.githubURL}  `,
         })
@@ -314,18 +330,20 @@ describe('/api/perfil', () => {
       expect(body).toMatchObject(enlaces);
     });
 
-    it('con linkedinURL y githubURL vacios los elimina', async () => {
+    it('con webURL, linkedinURL y githubURL vacios los elimina', async () => {
       const perfil = await crearPerfilEnBd(enlaces);
 
       const { body } = await request(app)
         .put('/api/perfil')
         .set('x-token', token)
-        .send({ ...perfilValido, linkedinURL: '', githubURL: '' })
+        .send({ ...perfilValido, webURL: '', linkedinURL: '', githubURL: '' })
         .expect(200);
 
+      expect(body).not.toHaveProperty('webURL');
       expect(body).not.toHaveProperty('linkedinURL');
       expect(body).not.toHaveProperty('githubURL');
       const enBd = await Perfil.findById(perfil._id).lean();
+      expect(enBd).not.toHaveProperty('webURL');
       expect(enBd).not.toHaveProperty('linkedinURL');
       expect(enBd).not.toHaveProperty('githubURL');
     });

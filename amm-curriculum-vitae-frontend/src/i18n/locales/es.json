@@ -19,7 +19,8 @@
     "hitos": "Algunas tareas destacadas:"
   },
   "contacto": {
-    "idiomas": "Idiomas"
+    "idiomas": "Idiomas",
+    "web": "Web personal"
   },
   "resumen": {
     "verMas": "Ver más",
@@ -48,6 +49,7 @@
     "direccion": "Dirección",
     "telefono": "Teléfono",
     "email": "Email",
+    "web": "Web",
     "disponibilidad": "Disponibilidad",
     "idiomas": "Idiomas",
     "competencias": "Competencias",

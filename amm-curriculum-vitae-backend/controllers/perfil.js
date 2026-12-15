@@ -20,6 +20,7 @@ const crearPerfil = async (req, res) => {
     email,
     direccion,
     foto,
+    webURL,
     linkedinURL,
     githubURL,
     disponibilidad,
@@ -34,6 +35,7 @@ const crearPerfil = async (req, res) => {
     email,
     direccion,
     foto: foto || undefined,
+    webURL: webURL || undefined,
     linkedinURL: linkedinURL || undefined,
     githubURL: githubURL || undefined,
     disponibilidad: disponibilidad || undefined,
@@ -52,6 +54,7 @@ const actualizarPerfil = async (req, res) => {
     email,
     direccion,
     foto,
+    webURL,
     linkedinURL,
     githubURL,
     disponibilidad,
@@ -70,6 +73,7 @@ const actualizarPerfil = async (req, res) => {
   perfil.email = email;
   perfil.direccion = direccion;
   perfil.foto = foto || undefined;
+  perfil.webURL = webURL || undefined;
   perfil.linkedinURL = linkedinURL || undefined;
   perfil.githubURL = githubURL || undefined;
   perfil.disponibilidad = disponibilidad || undefined;

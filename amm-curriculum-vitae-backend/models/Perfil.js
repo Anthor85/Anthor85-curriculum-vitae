@@ -31,6 +31,11 @@ const PerfilSchema = Schema({
     type: String,
     trim: true,
   },
+  webURL: {
+    type: String,
+    trim: true,
+    match: /^https?:\/\//i,
+  },
   linkedinURL: {
     type: String,
     trim: true,

@@ -15,6 +15,7 @@ export interface Perfil<T = TextoLocalizado> {
   direccion: T;
   descripcion: T;
   foto?: string;
+  webURL?: string;
   linkedinURL?: string;
   githubURL?: string;
   disponibilidad?: T;
@@ -23,6 +24,7 @@ export interface Perfil<T = TextoLocalizado> {
 
 export interface PerfilPayload extends Omit<Perfil, 'id'> {
   foto: string;
+  webURL: string;
   linkedinURL: string;
   githubURL: string;
   disponibilidad: TextoLocalizado;

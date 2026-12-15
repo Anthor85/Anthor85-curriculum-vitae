@@ -61,6 +61,7 @@ const datos: DatosCurriculumPDF = {
     direccion: 'Madrid',
     descripcion: 'Desarrolladora full stack',
     foto: 'data:image/jpeg;base64,FOTO',
+    webURL: 'https://ana.dev/',
     linkedinURL: 'https://www.linkedin.com/in/ana/',
     githubURL: 'https://github.com/ana',
   },
@@ -144,9 +145,13 @@ describe('CurriculumPDF', () => {
     );
   });
 
-  test('LinkedIn y GitHub se escriben sin https:// y son enlaces', () => {
+  test('web, LinkedIn y GitHub se escriben sin https:// y son enlaces', () => {
     renderPDF();
 
+    expect(screen.getByRole('link', { name: 'ana.dev' })).toHaveAttribute(
+      'href',
+      'https://ana.dev/',
+    );
     expect(
       screen.getByRole('link', { name: 'www.linkedin.com/in/ana' }),
     ).toHaveAttribute('href', 'https://www.linkedin.com/in/ana/');
@@ -155,11 +160,18 @@ describe('CurriculumPDF', () => {
     ).toHaveAttribute('href', 'https://github.com/ana');
   });
 
-  test('sin linkedinURL ni githubURL no se pintan esos enlaces', () => {
+  test('sin webURL, linkedinURL ni githubURL no se pintan esos enlaces', () => {
     renderPDF({
-      perfil: { ...datos.perfil!, linkedinURL: '', githubURL: undefined },
+      perfil: {
+        ...datos.perfil!,
+        webURL: '',
+        linkedinURL: '',
+        githubURL: undefined,
+      },
     });
 
+    expect(screen.queryByText('Web')).not.toBeInTheDocument();
+    expect(screen.queryByText(/ana\.dev/)).not.toBeInTheDocument();
     expect(screen.queryByText(/linkedin/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/github/i)).not.toBeInTheDocument();
   });
@@ -262,9 +274,9 @@ describe('CurriculumPDF', () => {
     const { container } = renderPDF();
 
     const sinPartir = container.querySelectorAll('[data-wrap="no"]');
-    // cabecera principal + 5 datos de contacto + 4 competencias + cabecera
+    // cabecera principal + 6 datos de contacto + 4 competencias + cabecera
     // del puesto + 2 hitos + 2 formaciones (académica y complementaria)
-    expect(sinPartir).toHaveLength(15);
+    expect(sinPartir).toHaveLength(16);
   });
 
   test('formación académica: extras con viñeta, en el mismo bloque que su título', () => {

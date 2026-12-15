@@ -11,6 +11,7 @@ const PERFIL: Perfil<string> = {
   telefono: '+34 666 555 444',
   direccion: 'Calle Mayor 5, Alicante',
   descripcion: 'Técnico en informática',
+  webURL: 'https://antonio.dev',
   linkedinURL: 'https://www.linkedin.com/in/antonio',
   githubURL: 'https://github.com/antonio',
 };
@@ -50,6 +51,10 @@ describe('<Contacto />', () => {
       'href',
       'mailto:antonio@menendez.com',
     );
+    expect(screen.getByRole('link', { name: 'Web personal' })).toHaveAttribute(
+      'href',
+      PERFIL.webURL,
+    );
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
       'href',
       PERFIL.linkedinURL,
@@ -60,7 +65,7 @@ describe('<Contacto />', () => {
     );
   });
 
-  test('las lineas salen en orden: direccion, telefono, email, LinkedIn y GitHub', () => {
+  test('las lineas salen en orden: direccion, telefono, email, web, LinkedIn y GitHub', () => {
     renderContacto(PERFIL);
 
     expect(
@@ -69,15 +74,21 @@ describe('<Contacto />', () => {
       PERFIL.direccion,
       PERFIL.telefono,
       PERFIL.email,
+      'Web personal',
       'LinkedIn',
       'GitHub',
     ]);
   });
 
-  test('target y rel solo en Maps, LinkedIn y GitHub', () => {
+  test('target y rel solo en Maps, web, LinkedIn y GitHub', () => {
     renderContacto(PERFIL);
 
-    for (const nombre of [PERFIL.direccion, 'LinkedIn', 'GitHub']) {
+    for (const nombre of [
+      PERFIL.direccion,
+      'Web personal',
+      'LinkedIn',
+      'GitHub',
+    ]) {
       const enlace = screen.getByRole('link', { name: nombre });
       expect(enlace).toHaveAttribute('target', '_blank');
       expect(enlace).toHaveAttribute('rel', 'noopener noreferrer');
@@ -97,10 +108,17 @@ describe('<Contacto />', () => {
       '/icons/chincheta.svg',
       '/icons/telefono.svg',
       '/icons/sobre.svg',
+      '/icons/web.svg',
       '/icons/linkedin.svg',
       '/icons/github.svg',
     ]);
     iconos.forEach((icono) => expect(icono).toHaveAttribute('alt', ''));
+  });
+
+  test('sin webURL no se pinta su linea', () => {
+    renderContacto({ ...PERFIL, webURL: undefined });
+
+    expect(screen.queryByRole('link', { name: 'Web personal' })).toBeNull();
   });
 
   test('sin linkedinURL no se pinta su linea', () => {

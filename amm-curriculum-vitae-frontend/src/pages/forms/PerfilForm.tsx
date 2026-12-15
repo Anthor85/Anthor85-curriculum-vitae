@@ -20,6 +20,7 @@ const PERFIL_VACIO: PerfilPayload = {
   direccion: TEXTO_VACIO,
   descripcion: TEXTO_VACIO,
   foto: '',
+  webURL: '',
   linkedinURL: '',
   githubURL: '',
   disponibilidad: TEXTO_VACIO,
@@ -39,6 +40,7 @@ export const PerfilForm = ({ perfil, onSubmitPerfil, mensaje }: Props) => {
       ? {
           ...perfil,
           foto: perfil.foto ?? '',
+          webURL: perfil.webURL ?? '',
           linkedinURL: perfil.linkedinURL ?? '',
           githubURL: perfil.githubURL ?? '',
           disponibilidad: perfil.disponibilidad ?? TEXTO_VACIO,
@@ -109,6 +111,7 @@ export const PerfilForm = ({ perfil, onSubmitPerfil, mensaje }: Props) => {
       direccion: trimLocalizado(datosPerfil.direccion),
       descripcion: trimLocalizado(datosPerfil.descripcion),
       foto: datosPerfil.foto.trim(),
+      webURL: datosPerfil.webURL.trim(),
       linkedinURL: datosPerfil.linkedinURL.trim(),
       githubURL: datosPerfil.githubURL.trim(),
       disponibilidad: trimLocalizado(datosPerfil.disponibilidad),
@@ -205,6 +208,18 @@ export const PerfilForm = ({ perfil, onSubmitPerfil, mensaje }: Props) => {
           value={datosPerfil.foto}
           onChange={(e) =>
             setDatosPerfil({ ...datosPerfil, foto: e.target.value })
+          }
+        />
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="webURL">Web personal:</label>
+        <input
+          type="url"
+          id="webURL"
+          name="webURL"
+          value={datosPerfil.webURL}
+          onChange={(e) =>
+            setDatosPerfil({ ...datosPerfil, webURL: e.target.value })
           }
         />
       </div>

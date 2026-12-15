@@ -5,6 +5,7 @@ export type IconName =
   | 'descarga'
   | 'spinner-arc'
   | 'github'
+  | 'web'
   | 'linkedin'
   | 'idiomas';
 

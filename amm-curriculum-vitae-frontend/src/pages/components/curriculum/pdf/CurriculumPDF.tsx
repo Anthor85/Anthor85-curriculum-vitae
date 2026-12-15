@@ -106,6 +106,7 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
     direccion,
     telefono,
     email,
+    webURL,
     linkedinURL,
     githubURL,
     disponibilidad,
@@ -141,6 +142,16 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
             style={[styles.valorContacto, styles.enlace]}
           >
             {email}
+          </Link>
+        </DatoContacto>
+      ) : null}
+      {webURL ? (
+        <DatoContacto etiqueta={t('pdf.web')}>
+          <Link
+            src={enlaceExterno(webURL)}
+            style={[styles.valorContacto, styles.enlace]}
+          >
+            {urlEnLineas(webURL)}
           </Link>
         </DatoContacto>
       ) : null}

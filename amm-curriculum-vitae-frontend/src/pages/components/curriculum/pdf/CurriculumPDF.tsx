@@ -21,10 +21,7 @@ import {
 } from '../../../../helpers/metasCurriculum';
 import { rangoFechas } from '../../../../helpers/rangoFechas';
 import { tecnologiasFilter } from '../../../../helpers/tecnologiasFilter';
-import {
-  Conocimiento,
-  ConocimientoPrioridad,
-} from '../../../../interfaces/conocimiento.interface';
+import { Conocimiento } from '../../../../interfaces/conocimiento.interface';
 import { Experiencia } from '../../../../interfaces/experiencia.interface';
 import { Formacion } from '../../../../interfaces/formacion.interface';
 import { FormacionComplementaria } from '../../../../interfaces/formacionComplementaria.interface';
@@ -98,7 +95,7 @@ const DatoContacto = ({
   etiqueta: string;
   children: ReactNode;
 }) => (
-  <View>
+  <View wrap={false}>
     <Text style={styles.etiquetaContacto}>{etiqueta}</Text>
     {children}
   </View>
@@ -199,14 +196,12 @@ const Competencias = ({
       <Text style={styles.tituloLateral} minPresenceAhead={40}>
         {t('pdf.competencias')}
       </Text>
-      {conocimiento
-        .filter((c) => c.prioridad !== ConocimientoPrioridad.MUY_BAJA)
-        .map(({ id, titulo }) => (
-          <View key={id} style={styles.competencia} wrap={false}>
-            <Text style={styles.vineta}>•</Text>
-            <Text style={styles.competenciaTexto}>{titulo}</Text>
-          </View>
-        ))}
+      {conocimiento.map(({ id, titulo }) => (
+        <View key={id} style={styles.competencia} wrap={false}>
+          <Text style={styles.vineta}>•</Text>
+          <Text style={styles.competenciaTexto}>{titulo}</Text>
+        </View>
+      ))}
     </View>
   );
 };
@@ -245,7 +240,9 @@ const Puesto = ({
       </View>
       {experiencia.hitos?.length ? (
         <View style={styles.hitos}>
-          <Text style={styles.etiquetaHitos}>{t('pdf.hitos')}</Text>
+          <Text style={styles.etiquetaHitos} minPresenceAhead={20}>
+            {t('pdf.hitos')}
+          </Text>
           {experiencia.hitos.map((hito) => (
             <View key={hito.id} style={styles.hito} wrap={false}>
               <Text style={styles.vineta}>•</Text>
@@ -270,10 +267,25 @@ const Formaciones = ({
   return (
     <Seccion titulo={titulo}>
       {items.map((item) => (
-        <Text key={item.id} style={styles.formacion}>
-          <Text style={styles.titulacion}>{item.titulo}</Text>
-          <Text style={styles.detalleFormacion}>{detalleFormacion(item)}</Text>
-        </Text>
+        // Título y extras van juntos: una formación nunca se parte entre páginas
+        <View key={item.id} style={styles.formacion} wrap={false}>
+          <Text style={styles.formacionTitulo}>
+            <Text style={styles.titulacion}>{item.titulo}</Text>
+            <Text style={styles.detalleFormacion}>
+              {detalleFormacion(item)}
+            </Text>
+          </Text>
+          {'extras' in item && item.extras?.length ? (
+            <View style={styles.hitos}>
+              {item.extras.map((extra) => (
+                <View key={extra.id} style={styles.hito}>
+                  <Text style={styles.vineta}>•</Text>
+                  <Text style={styles.hitoTexto}>{extra.descripcion}</Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
+        </View>
       ))}
     </Seccion>
   );
@@ -313,7 +325,7 @@ export const CurriculumPDF = ({
           </View>
           <View style={styles.principal}>
             {perfil && (
-              <View>
+              <View wrap={false}>
                 <Text style={styles.nombre}>{nombreCompleto}</Text>
                 {perfil.descripcion ? (
                   <Text style={styles.resumen}>{perfil.descripcion}</Text>

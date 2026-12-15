@@ -94,8 +94,16 @@ const datos: DatosCurriculumPDF = {
       titulo: 'Ingeniería Informática',
       institucion: 'UPM',
       fechaFin: '2019-06-15T00:00:00',
+      extras: [
+        { id: 'x1', descripcion: 'Proyecto Fin de Grado', formacion: 'f1' },
+        {
+          id: 'x2',
+          descripcion: 'Intensificación en software',
+          formacion: 'f1',
+        },
+      ],
     },
-  ] as DatosCurriculumPDF['formaciones'],
+  ],
   formacionesComplementarias: [
     { id: 'fc1', titulo: 'Curso de React' },
   ] as DatosCurriculumPDF['formacionesComplementarias'],
@@ -175,17 +183,16 @@ describe('CurriculumPDF', () => {
     );
   });
 
-  test('competencias: conocimientos en el orden recibido, sin los de prioridad muy baja ni rótulos', () => {
+  test('competencias: todos los conocimientos en el orden recibido, sin rótulos', () => {
     renderPDF();
 
     expect(screen.getByText('Competencias')).toBeInTheDocument();
-    // Las tecnologías del puesto van en una sola línea y no casan aquí;
-    // React (muy baja) no sale como competencia
+    // Las tecnologías del puesto van en una sola línea y no casan aquí
     expect(
       screen
         .getAllByText(/^(Angular|Docker|Node|React)$/)
         .map((el) => el.textContent),
-    ).toEqual(['Angular', 'Docker', 'Node']);
+    ).toEqual(['Angular', 'Docker', 'Node', 'React']);
     [
       'Competencias clave',
       'Avanzado',
@@ -251,12 +258,32 @@ describe('CurriculumPDF', () => {
     expect(screen.queryByText(/Tecnologías/)).not.toBeInTheDocument();
   });
 
-  test('cada hito, cada competencia y la cabecera del puesto no se parten', () => {
+  test('ningún bloque se parte entre páginas', () => {
     const { container } = renderPDF();
 
     const sinPartir = container.querySelectorAll('[data-wrap="no"]');
-    // cabecera del puesto + 2 hitos + 3 competencias (sin la de muy baja)
-    expect(sinPartir).toHaveLength(6);
+    // cabecera principal + 5 datos de contacto + 4 competencias + cabecera
+    // del puesto + 2 hitos + 2 formaciones (académica y complementaria)
+    expect(sinPartir).toHaveLength(15);
+  });
+
+  test('formación académica: extras con viñeta, en el mismo bloque que su título', () => {
+    renderPDF();
+
+    const bloque = screen
+      .getByText('Proyecto Fin de Grado')
+      .closest('[data-wrap="no"]');
+    expect(bloque).toHaveTextContent('Ingeniería Informática (UPM - 2019)');
+    expect(bloque).toHaveTextContent('Intensificación en software');
+  });
+
+  test('formación sin extras no pinta lista', () => {
+    renderPDF({
+      formaciones: [{ ...datos.formaciones[0], extras: [] }],
+    });
+
+    expect(screen.queryByText('Proyecto Fin de Grado')).not.toBeInTheDocument();
+    expect(screen.getByText('Ingeniería Informática')).toBeInTheDocument();
   });
 
   test('formaciones: título e (institución - fecha), omitido si no hay datos', () => {
@@ -320,19 +347,6 @@ describe('CurriculumPDF', () => {
       'data-title',
       'Curriculum Vitae',
     );
-  });
-
-  test('competencias filtra la clave muyBaja tal como llega de la API', () => {
-    renderPDF({
-      conocimiento: [
-        { id: 'c1', titulo: 'Angular', prioridad: 'muyAlta' },
-        { id: 'c4', titulo: 'React', prioridad: 'muyBaja' },
-      ] as DatosCurriculumPDF['conocimiento'],
-    });
-
-    expect(
-      screen.getAllByText(/^(Angular|React)$/).map((el) => el.textContent),
-    ).toEqual(['Angular']);
   });
 
   test('en inglés traduce rótulos, fechas, pie e idioma del documento', () => {

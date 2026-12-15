@@ -116,7 +116,8 @@ export const styles = StyleSheet.create({
   vineta: { width: 9, color: COLOR_PRIMARIO },
   hitoTexto: { flex: 1, fontSize: 9, lineHeight: 1.3 },
 
-  formacion: { marginBottom: 3, fontSize: 9, lineHeight: 1 },
+  formacion: { marginBottom: 4 },
+  formacionTitulo: { fontSize: 9, lineHeight: 1.25 },
   titulacion: { fontFamily: 'Helvetica-Bold' },
   detalleFormacion: { color: COLOR_SECUNDARIO },
 

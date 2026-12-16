@@ -15,8 +15,8 @@
     border-bottom: 5px solid aquamarine;
     border-image: linear-gradient(
       to right,
-      v.$color-primary-light,
-      v.$color-primary
+      v.$tema-primario-claro,
+      v.$tema-primario
     );
     border-image-slice: 1;
     height: calc(3rem + 45px);
@@ -105,7 +105,7 @@
         font-size: 0.9rem;
         line-height: 1.4;
         font-weight: bold;
-        color: v.$color-primary-dark;
+        color: v.$tema-primario-oscuro;
 
         // Alineado con el texto de las líneas de contacto (icono de 18px)
         &::before {
@@ -115,7 +115,7 @@
           height: 8px;
           margin: 0 5px;
           border-radius: 50%;
-          background: v.$color-primary;
+          background: v.$tema-primario;
         }
       }
 

@@ -8,6 +8,15 @@ $color-primary-soft: #eef1ff;
 
 $color-secondary: #6666e4;
 
+// Tema del CV (SPEC 26): custom properties que fija `estiloTema` en el
+// <main> del CV. Fuera de él (admin) caen en los azules de marca (aqua).
+$tema-primario: var(--tema-primario, #{$color-primary});
+$tema-primario-oscuro: var(--tema-primario-oscuro, #{$color-primary-dark});
+$tema-primario-hover: var(--tema-primario-hover, #303092);
+$tema-primario-claro: var(--tema-primario-claro, #{$color-primary-light});
+$tema-primario-suave: var(--tema-primario-suave, #{$color-primary-soft});
+$tema-secundario: var(--tema-secundario, #{$color-secondary});
+
 // Base
 $color-white: #fff;
 $color-black: #000;
@@ -46,7 +55,7 @@ $shadow-overlay: rgba(0, 0, 0, 0.2);
 $altura-header: 4rem;
 
 // Accesibilidad
-$color-foco: $color-primary;
+$color-foco: $tema-primario;
 
 @mixin foco-visible($offset: 2px) {
   &:focus-visible {

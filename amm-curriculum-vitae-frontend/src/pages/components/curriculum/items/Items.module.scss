@@ -6,7 +6,7 @@
   background: linear-gradient(
     160deg,
     v.$color-white,
-    v.$color-primary-soft 130%
+    v.$tema-primario-suave 130%
   );
   margin: 0.5rem;
   border-radius: 18px;
@@ -62,7 +62,7 @@
     // font-size: 0.72rem;
     // font-weight: 700;
     // color: v.$color-white;
-    // background: linear-gradient(90deg, v.$color-primary, v.$color-primary-dark);
+    // background: linear-gradient(90deg, v.$tema-primario, v.$tema-primario-oscuro);
     // padding: 0.3rem 0.6rem;
     // border-radius: 8px;
     // white-space: nowrap;
@@ -113,8 +113,8 @@
       color: v.$color-white;
       background: linear-gradient(
         90deg,
-        v.$color-primary,
-        v.$color-primary-dark
+        v.$tema-primario,
+        v.$tema-primario-oscuro
       );
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
@@ -151,7 +151,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: v.$color-primary-dark;
+      color: v.$tema-primario-oscuro;
       margin: 0;
     }
 
@@ -176,10 +176,10 @@
     li {
       // background: linear-gradient(
       //   90deg,
-      //   v.$color-primary,
-      //   v.$color-primary-dark
+      //   v.$tema-primario,
+      //   v.$tema-primario-oscuro
       // );
-      background: v.$color-secondary;
+      background: v.$tema-secundario;
       color: v.$color-white;
       border-radius: 8px;
       padding: 0.22rem 0.65rem;

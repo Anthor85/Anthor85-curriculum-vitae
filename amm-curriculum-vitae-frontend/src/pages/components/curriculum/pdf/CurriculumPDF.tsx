@@ -27,7 +27,7 @@ import { Formacion } from '../../../../interfaces/formacion.interface';
 import { FormacionComplementaria } from '../../../../interfaces/formacionComplementaria.interface';
 import type { Idioma } from '../../../../interfaces/idioma.interface';
 import { Perfil } from '../../../../interfaces/perfil.interface';
-import { styles } from './CurriculumPDF.styles';
+import { estilosPDF, type EstilosPDF } from './CurriculumPDF.styles';
 
 export interface DatosCurriculumPDF {
   perfil: Perfil<string> | null;
@@ -76,9 +76,11 @@ const detalleFormacion = ({
 const Seccion = ({
   titulo,
   children,
+  styles,
 }: {
   titulo: string;
   children: ReactNode;
+  styles: EstilosPDF;
 }) => (
   <View style={styles.seccion}>
     <Text style={styles.tituloSeccion} minPresenceAhead={40}>
@@ -91,9 +93,11 @@ const Seccion = ({
 const DatoContacto = ({
   etiqueta,
   children,
+  styles,
 }: {
   etiqueta: string;
   children: ReactNode;
+  styles: EstilosPDF;
 }) => (
   <View wrap={false}>
     <Text style={styles.etiquetaContacto}>{etiqueta}</Text>
@@ -101,7 +105,15 @@ const DatoContacto = ({
   </View>
 );
 
-const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
+const Contacto = ({
+  perfil,
+  t,
+  styles,
+}: {
+  perfil: Perfil<string>;
+  t: TFunction;
+  styles: EstilosPDF;
+}) => {
   const {
     direccion,
     telefono,
@@ -116,7 +128,7 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
   return (
     <View style={styles.contacto}>
       {direccion ? (
-        <DatoContacto etiqueta={t('pdf.direccion')}>
+        <DatoContacto etiqueta={t('pdf.direccion')} styles={styles}>
           <Link
             src={enlaceMaps(direccion)}
             style={[styles.valorContacto, styles.enlace]}
@@ -126,7 +138,7 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
         </DatoContacto>
       ) : null}
       {telefono ? (
-        <DatoContacto etiqueta={t('pdf.telefono')}>
+        <DatoContacto etiqueta={t('pdf.telefono')} styles={styles}>
           <Link
             src={enlaceTelefono(telefono)}
             style={[styles.valorContacto, styles.enlace]}
@@ -136,7 +148,7 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
         </DatoContacto>
       ) : null}
       {email ? (
-        <DatoContacto etiqueta={t('pdf.email')}>
+        <DatoContacto etiqueta={t('pdf.email')} styles={styles}>
           <Link
             src={enlaceEmail(email)}
             style={[styles.valorContacto, styles.enlace]}
@@ -146,7 +158,7 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
         </DatoContacto>
       ) : null}
       {webURL ? (
-        <DatoContacto etiqueta={t('pdf.web')}>
+        <DatoContacto etiqueta={t('pdf.web')} styles={styles}>
           <Link
             src={enlaceExterno(webURL)}
             style={[styles.valorContacto, styles.enlace]}
@@ -156,7 +168,7 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
         </DatoContacto>
       ) : null}
       {linkedinURL ? (
-        <DatoContacto etiqueta="LinkedIn">
+        <DatoContacto etiqueta="LinkedIn" styles={styles}>
           <Link
             src={enlaceExterno(linkedinURL)}
             style={[styles.valorContacto, styles.enlace]}
@@ -166,7 +178,7 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
         </DatoContacto>
       ) : null}
       {githubURL ? (
-        <DatoContacto etiqueta="GitHub">
+        <DatoContacto etiqueta="GitHub" styles={styles}>
           <Link
             src={enlaceExterno(githubURL)}
             style={[styles.valorContacto, styles.enlace]}
@@ -176,12 +188,12 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
         </DatoContacto>
       ) : null}
       {disponibilidad ? (
-        <DatoContacto etiqueta={t('pdf.disponibilidad')}>
+        <DatoContacto etiqueta={t('pdf.disponibilidad')} styles={styles}>
           <Text style={styles.valorContacto}>{disponibilidad}</Text>
         </DatoContacto>
       ) : null}
       {idiomas?.length ? (
-        <DatoContacto etiqueta={t('pdf.idiomas')}>
+        <DatoContacto etiqueta={t('pdf.idiomas')} styles={styles}>
           {idiomas.map(({ idioma, nivel }) => (
             <Text key={idioma} style={styles.valorContacto}>
               {idioma} · {nivel}
@@ -196,9 +208,11 @@ const Contacto = ({ perfil, t }: { perfil: Perfil<string>; t: TFunction }) => {
 const Competencias = ({
   conocimiento,
   t,
+  styles,
 }: {
   conocimiento: Conocimiento<string>[];
   t: TFunction;
+  styles: EstilosPDF;
 }) => {
   if (!conocimiento.length) return null;
 
@@ -221,10 +235,12 @@ const Puesto = ({
   experiencia,
   conocimiento,
   t,
+  styles,
 }: {
   experiencia: Experiencia<string>;
   conocimiento: Conocimiento<string>[];
   t: TFunction;
+  styles: EstilosPDF;
 }) => {
   const tecnologias = tecnologiasFilter(experiencia.tecnologias, conocimiento);
 
@@ -269,14 +285,16 @@ const Puesto = ({
 const Formaciones = ({
   titulo,
   items,
+  styles,
 }: {
   titulo: string;
   items: (Formacion<string> | FormacionComplementaria<string>)[];
+  styles: EstilosPDF;
 }) => {
   if (!items.length) return null;
 
   return (
-    <Seccion titulo={titulo}>
+    <Seccion titulo={titulo} styles={styles}>
       {items.map((item) => (
         // Título y extras van juntos: una formación nunca se parte entre páginas
         <View key={item.id} style={styles.formacion} wrap={false}>
@@ -314,6 +332,7 @@ export const CurriculumPDF = ({
   const nombreCompleto = perfil
     ? `${perfil.nombre} ${perfil.apellidos}`.trim()
     : '';
+  const styles = estilosPDF(perfil?.tema);
 
   return (
     <Document
@@ -331,8 +350,8 @@ export const CurriculumPDF = ({
             {perfil?.foto ? (
               <Image src={perfil.foto} style={styles.foto} />
             ) : null}
-            {perfil && <Contacto perfil={perfil} t={t} />}
-            <Competencias conocimiento={conocimiento} t={t} />
+            {perfil && <Contacto perfil={perfil} t={t} styles={styles} />}
+            <Competencias conocimiento={conocimiento} t={t} styles={styles} />
           </View>
           <View style={styles.principal}>
             {perfil && (
@@ -344,21 +363,27 @@ export const CurriculumPDF = ({
               </View>
             )}
             {experiencia.length > 0 && (
-              <Seccion titulo={t('pdf.experiencia')}>
+              <Seccion titulo={t('pdf.experiencia')} styles={styles}>
                 {experiencia.map((item) => (
                   <Puesto
                     key={item.id}
                     experiencia={item}
                     conocimiento={conocimiento}
                     t={t}
+                    styles={styles}
                   />
                 ))}
               </Seccion>
             )}
-            <Formaciones titulo={t('pdf.formacion')} items={formaciones} />
+            <Formaciones
+              titulo={t('pdf.formacion')}
+              items={formaciones}
+              styles={styles}
+            />
             <Formaciones
               titulo={t('pdf.formacionComplementaria')}
               items={formacionesComplementarias}
+              styles={styles}
             />
           </View>
         </View>

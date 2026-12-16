@@ -197,6 +197,24 @@ describe('<Curriculum />', () => {
     expect(datos.conocimiento.map((c) => c.titulo)).toEqual(ORDEN_ESPERADO);
   });
 
+  test('el <main> lleva las variables del tema del perfil', () => {
+    renderCurriculum({ ...CURRICULUM, perfil: { ...PERFIL, tema: 'spring' } });
+
+    const main = screen.getByRole('main');
+    expect(main.style.getPropertyValue('--tema-primario')).toBe('#2e7d32');
+    expect(main.style.getPropertyValue('--tema-primario-claro')).toBe(
+      '#b5e48c',
+    );
+  });
+
+  test('sin tema en el perfil el <main> usa aqua', () => {
+    renderCurriculum({ ...CURRICULUM, perfil: PERFIL });
+
+    expect(
+      screen.getByRole('main').style.getPropertyValue('--tema-primario'),
+    ).toBe('#0024ea');
+  });
+
   test('hay un único h1 con nombre y apellidos del perfil', () => {
     renderCurriculum({ ...CURRICULUM, perfil: PERFIL });
 

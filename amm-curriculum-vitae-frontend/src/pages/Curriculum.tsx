@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { exportToPDF } from '../helpers/exportToPDF';
 import { tituloCurriculum } from '../helpers/metasCurriculum';
 import { ordenarCurriculum } from '../helpers/ordenarCurriculum';
+import { estiloTema } from '../helpers/temas';
 import { Button } from '../components/Button';
 import { Resumen } from '../components/Resumen';
 import { Tabs } from '../components/Tabs';
@@ -144,7 +145,11 @@ export const Curriculum = () => {
     <Spinner />
   ) : (
     <>
-      <main id="mainPage" className={styles.MainPage}>
+      <main
+        id="mainPage"
+        className={styles.MainPage}
+        style={estiloTema(perfil?.tema)}
+      >
         <header className={styles.header}>
           {perfil && (
             <div className={styles.name}>

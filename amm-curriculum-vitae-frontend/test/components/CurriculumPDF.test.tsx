@@ -48,6 +48,7 @@ import {
   CurriculumPDF,
   DatosCurriculumPDF,
 } from '../../src/pages/components/curriculum/pdf/CurriculumPDF';
+import { estilosPDF } from '../../src/pages/components/curriculum/pdf/CurriculumPDF.styles';
 import i18n from '../../src/i18n';
 import { ConocimientoPrioridad } from '../../src/interfaces/conocimiento.interface';
 
@@ -383,5 +384,23 @@ describe('CurriculumPDF', () => {
       'en',
     );
     expect(screen.queryByText('Competencias')).not.toBeInTheDocument();
+  });
+
+  test('estilosPDF aplica la paleta del tema', () => {
+    const otono = estilosPDF('autumn');
+
+    expect(otono.fondoLateral.backgroundColor).toBe('#fdf3e9');
+    expect(otono.tituloSeccion.color).toBe('#b4501a');
+    expect(otono.tituloSeccion.borderBottomColor).toBe('#b4501a');
+    expect(otono.etiquetaContacto.color).toBe('#7a3e1d');
+    expect(otono.vineta.color).toBe('#b4501a');
+  });
+
+  test('estilosPDF sin tema o con uno desconocido usa aqua y reutiliza los estilos', () => {
+    const aqua = estilosPDF('aqua');
+
+    expect(aqua.tituloSeccion.color).toBe('#0024ea');
+    expect(estilosPDF()).toBe(aqua);
+    expect(estilosPDF('neon')).toBe(aqua);
   });
 });

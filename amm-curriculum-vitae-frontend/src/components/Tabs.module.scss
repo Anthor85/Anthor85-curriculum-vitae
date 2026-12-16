@@ -23,16 +23,16 @@
     cursor: pointer;
 
     &:hover {
-      color: v.$color-primary;
+      color: v.$tema-primario;
     }
 
     @include v.foco-visible(-2px);
   }
 
   .activa {
-    color: v.$color-primary;
+    color: v.$tema-primario;
     font-weight: bold;
-    border-bottom-color: v.$color-primary;
+    border-bottom-color: v.$tema-primario;
   }
 
   .panel {
@@ -110,7 +110,7 @@
     .tituloActiva {
       font-size: 1.1rem;
       font-weight: bold;
-      color: v.$color-primary;
+      color: v.$tema-primario;
     }
 
     .hamburguesa {

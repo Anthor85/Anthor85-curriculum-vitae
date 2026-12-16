@@ -1,7 +1,7 @@
 .Resumen {
   max-width: 70ch;
   padding-left: 1rem;
-  border-left: 3px solid v.$color-primary;
+  border-left: 3px solid v.$tema-primario;
 }
 
 .texto {
@@ -20,7 +20,7 @@
   font: inherit;
   font-size: 0.9rem;
   font-weight: bold;
-  color: v.$color-primary;
+  color: v.$tema-primario;
   cursor: pointer;
 
   @include v.foco-visible;

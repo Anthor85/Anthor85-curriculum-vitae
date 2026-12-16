@@ -1,11 +1,9 @@
-@use 'sass:color';
-
 .Button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background-color: v.$color-primary-dark;
+  background-color: v.$tema-primario-oscuro;
   color: v.$color-white;
   border: none;
   border-radius: 5px;
@@ -13,7 +11,7 @@
   font-size: 16px;
 
   &:hover {
-    background-color: color.adjust(v.$color-primary-dark, $lightness: -10%);
+    background-color: v.$tema-primario-hover;
   }
 
   @include v.foco-visible;

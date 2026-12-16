@@ -1,22 +1,22 @@
 .SelectorIdioma {
   display: inline-flex;
-  border: 1px solid v.$color-primary-dark;
+  border: 1px solid v.$tema-primario-oscuro;
   border-radius: 5px;
   overflow: hidden;
 
   .opcion {
     padding: 10px 14px;
-    color: v.$color-primary-dark;
+    color: v.$tema-primario-oscuro;
     font-size: 16px;
     font-weight: bold;
     text-decoration: none;
 
     &:hover {
-      background-color: v.$color-primary-soft;
+      background-color: v.$tema-primario-suave;
     }
 
     &[aria-current='page'] {
-      background-color: v.$color-primary-dark;
+      background-color: v.$tema-primario-oscuro;
       color: v.$color-white;
     }
 

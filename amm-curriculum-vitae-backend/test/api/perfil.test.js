@@ -53,6 +53,7 @@ describe('/api/perfil', () => {
           en: 'Full stack developer',
         },
         idiomas: [],
+        tema: 'aqua',
       });
       expect(body).not.toHaveProperty('_id');
       expect(body).not.toHaveProperty('__v');
@@ -75,6 +76,18 @@ describe('/api/perfil', () => {
       expect(body).not.toHaveProperty('linkedinURL');
       expect(body).not.toHaveProperty('githubURL');
     });
+
+    it('con un perfil guardado sin tema devuelve tema aqua', async () => {
+      const perfil = await crearPerfilEnBd();
+      await Perfil.collection.updateOne(
+        { _id: perfil._id },
+        { $unset: { tema: '' } },
+      );
+
+      const { body } = await request(app).get('/api/perfil').expect(200);
+
+      expect(body.tema).toBe('aqua');
+    });
   });
 
   describe('POST /api/perfil', () => {
@@ -90,6 +103,7 @@ describe('/api/perfil', () => {
         ...perfilValido,
         foto: 'https://test.com/foto.png',
         idiomas: [],
+        tema: 'aqua',
       });
       await expect(Perfil.countDocuments()).resolves.toBe(1);
     });
@@ -220,6 +234,40 @@ describe('/api/perfil', () => {
       await expect(Perfil.countDocuments()).resolves.toBe(0);
     });
 
+    it('sin tema guarda el tema aqua', async () => {
+      const { body } = await request(app)
+        .post('/api/perfil')
+        .set('x-token', token)
+        .send(perfilValido)
+        .expect(201);
+
+      expect(body.tema).toBe('aqua');
+      const enBd = await Perfil.findById(body.id);
+      expect(enBd.tema).toBe('aqua');
+    });
+
+    it('con un tema valido lo guarda', async () => {
+      const { body } = await request(app)
+        .post('/api/perfil')
+        .set('x-token', token)
+        .send({ ...perfilValido, tema: 'autumn' })
+        .expect(201);
+
+      expect(body.tema).toBe('autumn');
+      const enBd = await Perfil.findById(body.id);
+      expect(enBd.tema).toBe('autumn');
+    });
+
+    it('con un tema fuera del enum devuelve 500 y no crea nada', async () => {
+      await request(app)
+        .post('/api/perfil')
+        .set('x-token', token)
+        .send({ ...perfilValido, tema: 'neon' })
+        .expect(500);
+
+      await expect(Perfil.countDocuments()).resolves.toBe(0);
+    });
+
     it('con fechaNacimiento en el body la ignora y no la guarda', async () => {
       const { body } = await request(app)
         .post('/api/perfil')
@@ -258,6 +306,7 @@ describe('/api/perfil', () => {
         ...perfilValido,
         nombre: 'Antonio Manuel',
         idiomas: [],
+        tema: 'aqua',
       });
       const enBd = await Perfil.findById(perfil._id);
       expect(enBd.nombre).toBe('Antonio Manuel');
@@ -389,6 +438,47 @@ describe('/api/perfil', () => {
       expect(body).not.toHaveProperty('fechaNacimiento');
       const enBd = await Perfil.findById(perfil._id).lean();
       expect(enBd).not.toHaveProperty('fechaNacimiento');
+    });
+
+    it('con un tema valido lo cambia', async () => {
+      const perfil = await crearPerfilEnBd({ tema: 'autumn' });
+
+      const { body } = await request(app)
+        .put('/api/perfil')
+        .set('x-token', token)
+        .send({ ...perfilValido, tema: 'spring' })
+        .expect(200);
+
+      expect(body.tema).toBe('spring');
+      const enBd = await Perfil.findById(perfil._id);
+      expect(enBd.tema).toBe('spring');
+    });
+
+    it('sin tema conserva el actual', async () => {
+      const perfil = await crearPerfilEnBd({ tema: 'serious' });
+
+      const { body } = await request(app)
+        .put('/api/perfil')
+        .set('x-token', token)
+        .send({ ...perfilValido, tema: '' })
+        .expect(200);
+
+      expect(body.tema).toBe('serious');
+      const enBd = await Perfil.findById(perfil._id);
+      expect(enBd.tema).toBe('serious');
+    });
+
+    it('con un tema fuera del enum devuelve 500 y conserva el anterior', async () => {
+      const perfil = await crearPerfilEnBd({ tema: 'autumn' });
+
+      await request(app)
+        .put('/api/perfil')
+        .set('x-token', token)
+        .send({ ...perfilValido, tema: 'neon' })
+        .expect(500);
+
+      const enBd = await Perfil.findById(perfil._id);
+      expect(enBd.tema).toBe('autumn');
     });
 
     it('sin perfil en la base devuelve 404', async () => {

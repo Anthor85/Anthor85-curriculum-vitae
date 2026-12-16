@@ -7,6 +7,13 @@ import { CampoLocalizado } from '../../components/CampoLocalizado';
 import { SugerirVacios } from '../../components/SugerirVacios';
 import type { Traduccion } from '../../components/SugerirVacios';
 import { TEXTO_VACIO, trimLocalizado } from '../../helpers/textoLocalizado';
+import {
+  degradadoTema,
+  PALETAS,
+  TEMA_POR_DEFECTO,
+  TEMAS,
+  temaValido,
+} from '../../helpers/temas';
 import { MensajeAccion } from '../../components/MensajeAccion';
 import type { MensajeAccion as MensajeAccionType } from '../../interfaces/mensajeAccion.interface';
 
@@ -25,6 +32,7 @@ const PERFIL_VACIO: PerfilPayload = {
   githubURL: '',
   disponibilidad: TEXTO_VACIO,
   idiomas: [],
+  tema: TEMA_POR_DEFECTO,
 };
 
 interface Props {
@@ -45,6 +53,7 @@ export const PerfilForm = ({ perfil, onSubmitPerfil, mensaje }: Props) => {
           githubURL: perfil.githubURL ?? '',
           disponibilidad: perfil.disponibilidad ?? TEXTO_VACIO,
           idiomas: perfil.idiomas ?? [],
+          tema: temaValido(perfil.tema),
         }
       : PERFIL_VACIO,
   );
@@ -314,6 +323,31 @@ export const PerfilForm = ({ perfil, onSubmitPerfil, mensaje }: Props) => {
           onTraducidos={aplicarTraducciones}
         />
       </div>
+      <fieldset className={styles.temas}>
+        <legend>Tema:</legend>
+        {TEMAS.map((tema) => (
+          <label key={tema} className={styles.temaOpcion}>
+            {/* Muestra con el degradado del header del CV (span: un label
+                no admite div) */}
+            <span
+              className={styles.temaMuestra}
+              style={{ background: degradadoTema(tema) }}
+              aria-hidden="true"
+              data-testid={`muestra-tema-${tema}`}
+            />
+            <span className={styles.temaNombre}>
+              <input
+                type="radio"
+                name="tema"
+                value={tema}
+                checked={datosPerfil.tema === tema}
+                onChange={() => setDatosPerfil((prev) => ({ ...prev, tema }))}
+              />
+              {PALETAS[tema].nombre}
+            </span>
+          </label>
+        ))}
+      </fieldset>
       <div className={styles.actions}>
         <Button
           type="submit"

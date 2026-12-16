@@ -142,6 +142,7 @@ describe('<Perfil />', () => {
       githubURL: '',
       disponibilidad: VACIO,
       idiomas: [],
+      tema: 'aqua',
     });
     // Tras crear, el perfil ya existe en el store y el boton cambia.
     expect(
@@ -232,6 +233,7 @@ describe('<Perfil />', () => {
       githubURL: 'https://github.com/antonio',
       disponibilidad: VACIO,
       idiomas: [],
+      tema: 'aqua',
     });
     expect(nombre).toHaveValue('Antonio Manuel');
 
@@ -341,6 +343,48 @@ describe('<Perfil />', () => {
     expect(apiMock.put).toHaveBeenCalledWith(
       '/perfil',
       expect.objectContaining({ idiomas: [] }),
+    );
+  });
+
+  test('pinta los cuatro temas con su muestra y aqua marcado por defecto', async () => {
+    await renderPagina();
+
+    const grupo = screen.getByRole('group', { name: 'Tema:' });
+    expect(grupo).toBeInTheDocument();
+    for (const nombre of ['Aqua', 'Autumn', 'Spring', 'Serious']) {
+      expect(screen.getByRole('radio', { name: nombre })).toBeInTheDocument();
+    }
+    expect(screen.getByRole('radio', { name: 'Aqua' })).toBeChecked();
+    expect(screen.getByTestId('muestra-tema-autumn').style.background).toBe(
+      'linear-gradient(to right, rgb(242, 176, 86), rgb(180, 80, 26))',
+    );
+  });
+
+  test('con perfil existente precarga su tema', async () => {
+    await renderPagina({ ...PERFIL, tema: 'spring' });
+
+    expect(screen.getByRole('radio', { name: 'Spring' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Aqua' })).not.toBeChecked();
+  });
+
+  test('con un tema desconocido precarga aqua', async () => {
+    await renderPagina({ ...PERFIL, tema: 'neon' as IPerfil['tema'] });
+
+    expect(screen.getByRole('radio', { name: 'Aqua' })).toBeChecked();
+  });
+
+  test('editar envía el tema elegido', async () => {
+    const user = setupUser();
+    await renderPagina(PERFIL);
+
+    await user.click(screen.getByRole('radio', { name: 'Serious' }));
+    expect(screen.getByRole('radio', { name: 'Serious' })).toBeChecked();
+    await user.click(screen.getByRole('button', { name: 'Actualizar Perfil' }));
+    await flush();
+
+    expect(apiMock.put).toHaveBeenCalledWith(
+      '/perfil',
+      expect.objectContaining({ tema: 'serious' }),
     );
   });
 

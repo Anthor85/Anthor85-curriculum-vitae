@@ -1,3 +1,4 @@
+import type { Tema } from '../helpers/temas';
 import { TextoLocalizado } from './idioma.interface';
 
 // Idioma que habla el dueño del CV (no confundir con `Idioma` de la web).
@@ -20,6 +21,7 @@ export interface Perfil<T = TextoLocalizado> {
   githubURL?: string;
   disponibilidad?: T;
   idiomas?: IdiomaPerfil<T>[];
+  tema?: Tema;
 }
 
 export interface PerfilPayload extends Omit<Perfil, 'id'> {
@@ -29,4 +31,5 @@ export interface PerfilPayload extends Omit<Perfil, 'id'> {
   githubURL: string;
   disponibilidad: TextoLocalizado;
   idiomas: IdiomaPerfil[];
+  tema: Tema;
 }

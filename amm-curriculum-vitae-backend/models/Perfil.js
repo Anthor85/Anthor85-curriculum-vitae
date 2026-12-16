@@ -3,6 +3,8 @@ const { Schema, model } = require('mongoose');
 const toJSON = require('./plugins/toJSON');
 const { localizado } = require('./plugins/localizado');
 
+const TEMAS = ['aqua', 'autumn', 'spring', 'serious'];
+
 const PerfilSchema = Schema({
   nombre: {
     type: String,
@@ -47,6 +49,11 @@ const PerfilSchema = Schema({
     match: /^https?:\/\//i,
   },
   disponibilidad: localizado(),
+  tema: {
+    type: String,
+    enum: TEMAS,
+    default: 'aqua',
+  },
   idiomas: {
     type: [
       new Schema(
